@@ -1,0 +1,1 @@
+Store notebooks here. Keep notebooks reproducible and avoid embedding private data. Prefer moving reusable logic into `src/` and keep notebooks focused on analysis/reporting. Restart the kernel and run all cells before committing.

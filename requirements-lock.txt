@@ -1,0 +1,6 @@
+# Starter lockfile (direct dependencies pinned).
+# For a platform-specific full transitive lock, regenerate in your Python 3.11 environment:
+#   pip install -r requirements.txt
+#   pip freeze > requirements-lock.txt
+pandas==2.2.3
+pytest==8.3.4

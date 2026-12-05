@@ -1,0 +1,7 @@
+participant_id,group,outcome
+SYN001,control,10
+SYN002,treatment,14
+SYN003,control,12
+SYN004,treatment,16
+SYN004,treatment,16
+SYN005,control,
