@@ -1,71 +1,79 @@
 # Preregistered Research Project
 
-A reproducible starter repository for a preregistered empirical analysis. The project is deliberately data-blind at setup: the pipeline is first checked using synthetic fixtures, before real outcome data are inspected.
+A reproducible research framework for conducting preregistered empirical analysis with a transparent and testable data-processing pipeline.
 
-## Status
-- [ ] Complete `docs/preregistration.md` before accessing/analysing outcome data.
-- [ ] Freeze inclusion/exclusion rules, transformations, tests, effect sizes and robustness checks.
-- [x] Synthetic pipeline contract test included.
-- [x] Raw/interim/processed/notebook/report structure included.
-- [ ] Replace the example pipeline with the study-specific analysis only after preregistration.
+The project establishes a structured research workflow in which hypotheses, eligibility criteria, data transformations, statistical methods, effect sizes, and robustness checks are documented before analysing actual outcome data.
 
-## Quick start (Windows PowerShell)
+## Project Objectives
 
-```powershell
-py -3.11 -m venv .venv
-.\.venv\Scripts\Activate.ps1
-python -m pip install --upgrade pip
-pip install -r requirements.txt
-pytest -q
-python src/pipeline.py --input data/synthetic/fixture.csv --output data/processed/synthetic_output.csv
-```
+- Define a clear research question and preregister the study design.
+- Establish reproducible data-processing procedures.
+- Maintain separate raw, interim, processed, and synthetic datasets.
+- Validate the pipeline using synthetic test fixtures.
+- Maintain a consistent Python environment through dependency lockfiles.
+- Document research decisions and analysis deviations.
 
-For a fully pinned environment, use the generated `requirements-lock.txt`. It records the package versions used when the lock was generated; regenerate it after intentional dependency changes.
-
-## Repository map
+## Repository Structure
 
 ```text
-.
+preregistered-research/
+│
 ├── data/
-│   ├── raw/                 # Immutable source data; never edit in place
-│   ├── interim/             # Intermediate outputs
-│   ├── processed/           # Analysis-ready data
-│   └── synthetic/           # Fake fixtures only; safe for pipeline checks
+│   ├── raw/                 # Original research data
+│   ├── interim/             # Intermediate datasets
+│   ├── processed/           # Cleaned datasets
+│   └── synthetic/           # Synthetic test fixtures
+│
 ├── docs/
-│   └── preregistration.md   # Complete and timestamp before outcome analysis
-├── notebooks/               # Exploratory/reproducibility notebooks
+│   └── preregistration.md   # Research protocol and analysis plan
+│
+├── notebooks/
+│   └── synthetic_pipeline_check.ipynb
+│
 ├── reports/
-│   ├── figures/
-│   └── tables/
+│   ├── figures/             # Generated visualizations
+│   └── tables/              # Analysis tables
+│
 ├── src/
-│   └── pipeline.py
+│   └── pipeline.py          # Data-processing implementation
+│
 ├── tests/
-│   └── test_pipeline.py
-├── .gitignore
+│   └── test_pipeline.py     # Automated pipeline tests
+│
 ├── requirements.txt
-└── requirements-lock.txt
+├── requirements-lock.txt
+├── .gitignore
+└── README.md
 ```
 
-## Data handling
-Do not commit private, identifiable, licensed, or restricted data. Keep raw data read-only and outside Git when its licence or consent does not permit redistribution. Record source, retrieval date, checksum, and access conditions in a data log.
+## Research Preregistration
 
-## Reproducibility
-- Use a fixed random seed where randomness is involved.
-- Record Python and package versions.
-- Run `pytest -q` before analysis.
-- Save analysis outputs and report the exact commit hash used.
-- Do not change the preregistered primary outcome or analysis after seeing results without documenting the deviation.
+The research protocol is maintained in `docs/preregistration.md`.
 
-## GitHub
-Create an empty GitHub repository, then from this folder run:
+It documents:
 
-```bash
-git init
-git add .
-git commit -m "Initial preregistered research scaffold"
-git branch -M main
-git remote add origin https://github.com/YOUR-USERNAME/YOUR-REPO.git
-git push -u origin main
-```
+- Target population
+- Exposure or intervention
+- Comparator
+- Primary and secondary outcomes
+- Observation window
+- Null and alternative hypotheses
+- Inclusion and exclusion criteria
+- Data transformations
+- Statistical tests and models
+- Effect sizes and confidence intervals
+- Robustness and sensitivity checks
 
-Replace the remote URL with your repository URL. Never add API keys, credentials, private datasets, or `.env` files.
+The protocol should be completed and frozen before accessing or analysing actual outcome data.
+
+## Technology Stack
+
+- **Programming Language:** Python
+- **Data Processing:** Pandas
+- **Testing Framework:** Pytest
+- **Research Environment:** Jupyter Notebook
+- **Version Control:** Git and GitHub
+
+## Environment Setup
+
+### 1. Clone
