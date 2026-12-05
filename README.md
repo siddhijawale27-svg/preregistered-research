@@ -76,4 +76,100 @@ The protocol should be completed and frozen before accessing or analysing actual
 
 ## Environment Setup
 
-### 1. Clone
+### 1. Clone the repository
+
+```bash
+git clone https://github.com/YOUR-USERNAME/preregistered-research.git
+cd preregistered-research
+```
+
+### 2. Create a virtual environment
+
+```bash
+python -m venv .venv
+```
+
+Activate it on Windows:
+
+```powershell
+.venv\Scripts\activate
+```
+
+### 3. Install dependencies
+
+```bash
+pip install -r requirements.txt
+```
+
+## Synthetic Pipeline Validation
+
+The pipeline is initially validated using synthetic data rather than actual research outcomes.
+
+Run automated tests:
+
+```bash
+pytest -q
+```
+
+The tests validate:
+
+1. Required input columns.
+2. Handling of missing outcome values.
+3. Duplicate participant removal.
+4. Expected output columns.
+5. Correctness of the centered outcome variable.
+
+Run the pipeline manually:
+
+```bash
+python src/pipeline.py --input data/synthetic/fixture.csv --output data/processed/synthetic_output.csv
+```
+
+The Jupyter notebook `notebooks/synthetic_pipeline_check.ipynb` provides an interactive demonstration of this validation process.
+
+## Reproducibility and Data Management
+
+The project follows these principles:
+
+- Preserve original raw data without modifying it.
+- Keep intermediate and processed datasets separate.
+- Use synthetic fixtures for data-blind pipeline validation.
+- Record Python and package versions.
+- Use fixed random seeds where applicable.
+- Maintain documented research decisions.
+- Record deviations from the preregistered analysis plan.
+- Avoid committing confidential, identifiable, or restricted datasets.
+
+The `requirements-lock.txt` file records pinned package versions for environment reproducibility.
+
+## Expected Deliverables
+
+| Deliverable | Location |
+|---|---|
+| Preregistration protocol | `docs/preregistration.md` |
+| Reproducible repository | GitHub |
+| Dependency lockfile | `requirements-lock.txt` |
+| Pipeline implementation | `src/pipeline.py` |
+| Synthetic pipeline tests | `tests/test_pipeline.py` |
+| Notebook demonstration | `notebooks/synthetic_pipeline_check.ipynb` |
+
+## Current Project Status
+
+- [x] Repository structure established
+- [x] Synthetic dataset created
+- [x] Initial data pipeline implemented
+- [x] Automated pipeline tests implemented
+- [x] Jupyter notebook demonstration included
+- [x] Dependency versions pinned
+- [ ] Research question and study design finalized
+- [ ] Preregistration completed and frozen
+- [ ] Study-specific analysis implemented
+- [ ] Real-data analysis and final reporting
+
+## License
+
+To be determined based on the project's intended distribution and data licensing requirements.
+
+---
+
+**Note:** This repository currently provides a reproducible research scaffold and synthetic pipeline validation. It does not claim that a study has been preregistered or that actual research findings have been produced.
